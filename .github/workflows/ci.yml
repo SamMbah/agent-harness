@@ -22,5 +22,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t agentharness .
-      - run: docker run -d -p 127.0.0.1:8000:8000 agentharness
-      - run: curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8000/health
+      - run: docker run -d --name harness --health-interval=2s -p 127.0.0.1:8000:8000 agentharness
+      - name: Wait for startup and verify the published port
+        run: |
+          for attempt in {1..30}; do
+            state=$(docker inspect -f '{{.State.Health.Status}}' harness)
+            if [ "$state" = healthy ]; then
+              curl -fsS http://127.0.0.1:8000/health
+              exit 0
+            fi
+            if [ "$state" = unhealthy ]; then break; fi
+            sleep 1
+          done
+          exit 1
+      - if: failure()
+        run: docker logs harness
