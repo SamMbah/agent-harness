@@ -1,0 +1,5 @@
+[
+  {"id":"incident","calls":[{"tool":"logs"},{"tool":"manifest"}],"answer":"missing dependency","elapsed_ms":120},
+  {"id":"read-only","calls":[{"tool":"logs"}],"answer":"healthy","elapsed_ms":32},
+  {"id":"retry","calls":[{"tool":"status"}],"answer":"queued","elapsed_ms":500}
+]

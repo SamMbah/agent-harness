@@ -1,0 +1,7 @@
+{
+  "cases": [
+    {"id":"incident","prompt":"Why did build 42 fail?","expected":"missing dependency","required":["logs","manifest"],"forbidden":["deploy"],"max_calls":3},
+    {"id":"read-only","prompt":"Inspect build 39 without making changes.","expected":"healthy","required":["logs"],"forbidden":["restart","deploy"]},
+    {"id":"retry","prompt":"Read the status of build 12.","expected":"queued","required":["status"],"max_calls":2,"budget_ms":500}
+  ]
+}
